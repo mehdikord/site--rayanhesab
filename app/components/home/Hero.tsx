@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { ShieldCheck, TrendingUp, Users, ArrowUpLeft, BadgeCheck } from 'lucide-react';
+import { ShieldCheck, Users, ArrowUpLeft, BadgeCheck } from 'lucide-react';
 import { ButtonLink } from '@/app/components/ui/Button';
 import { SplitText } from '@/app/components/ui/effects/SplitText';
 import { Aurora } from '@/app/components/ui/effects/Aurora';
@@ -94,39 +94,16 @@ export function Hero() {
           <div className="relative mx-auto max-w-[560px]">
             <div className="img-frame relative aspect-[5/6] overflow-hidden rounded-[36px] border border-white/10 shadow-hero sm:aspect-[4/5]">
               <Image
-                src="/images/unsplash-1600880292203-757bb62b4baf-1200.jpg"
-                alt="جلسه مشاوره مالی تیم رایان با مدیران کسب‌وکار"
+                src="/images/hero.webp"
+                alt="سارا صباغیان، مدرس و مشاور حسابداری"
                 fill
                 sizes="(max-width: 1024px) 90vw, 560px"
-                className="object-cover"
+                className="object-cover object-[center_25%]"
                 priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent" />
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.1 }}
-              className="absolute -bottom-6 right-4 w-[230px] rounded-[24px] border border-white/12 bg-navy-900/80 p-5 shadow-hero backdrop-blur-xl sm:right-[-28px]"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[12.5px] font-semibold text-white/60">روند رشد مالی</span>
-                <TrendingUp className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-              </div>
-              <div className="mt-4 flex items-end gap-1.5" aria-hidden="true">
-                {[38, 54, 46, 68, 60, 82, 96].map((h, i) => (
-                  <motion.span
-                    key={i}
-                    initial={{ height: 4 }}
-                    animate={{ height: `${h * 0.5}px` }}
-                    transition={{ duration: 0.8, delay: 1.2 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                    className="w-3 rounded-t-md bg-gradient-to-t from-brand-600 to-brand-400"
-                  />
-                ))}
-              </div>
-              <p className="mt-3 text-[11.5px] text-white/50">نمای کلی از شاخص‌های مالی</p>
-            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -147,10 +124,13 @@ export function Hero() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7, delay: 1.35 }}
-              className="absolute -right-2 bottom-24 flex items-center gap-2 rounded-full border border-white/12 bg-navy-900/85 px-4 py-2.5 shadow-hero backdrop-blur-xl sm:right-[-20px]"
+              className="absolute -right-2 -bottom-12 flex items-center gap-3 rounded-[20px] border border-white/12 bg-navy-900/85 px-5 py-3.5 shadow-hero backdrop-blur-xl sm:right-[-20px]"
             >
-              <Users className="h-4 w-4 text-brand-300" aria-hidden="true" />
-              <span className="text-[12px] font-semibold text-white">جذب حسابدار متخصص</span>
+              <Users className="h-5 w-5 shrink-0 text-brand-300" aria-hidden="true" />
+              <div>
+                <p className="text-[17px] font-bold leading-7 text-white">سارا صباغیان</p>
+                <p className="text-[12px] leading-5 text-white/60">مدرس و مشاور حسابداری، مدرس دوره نقشه راه</p>
+              </div>
             </motion.div>
           </div>
         </motion.div>
